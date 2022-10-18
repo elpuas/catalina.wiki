@@ -85,6 +85,7 @@ export default function Card(props) {
   );
 }
 ```
+
 ## Category
 Props:
 categories: Array || Bool
@@ -105,6 +106,7 @@ export default function Category({ categories }) {
     </ul>
   );
 }
+```
 
 ## Content
 Props:
@@ -113,6 +115,7 @@ content: Object.
 Imports:
 - StructuredTex from React DatoCMS;
 
+```
 export default function Content({ content }) {
   return (
     <div className={styles.paragraph}>
@@ -120,3 +123,4 @@ export default function Content({ content }) {
     </div>
   );
 }
+```
