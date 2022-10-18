@@ -20,6 +20,8 @@ Props:
 - name: String.
 - mode: String.
 
+Imports:
+- Link from gatsby.
 ```
 export default function Button(props) {
   const { slug, name, mode } = props;
@@ -46,6 +48,13 @@ Props:
 - image: Object.
 - alt: String.
 - categories: Array || Bool.
+
+Imports:
+- Link from gatsby.
+- Heading from Bricks.
+- Author from Bricks.
+- Category from Bricks.
+- Image from Bricks.
 
 ```
 export default function Card(props) {
@@ -76,3 +85,38 @@ export default function Card(props) {
   );
 }
 ```
+## Category
+Props:
+categories: Array || Bool
+
+Imports:
+- Link from gatsby.
+
+```
+export default function Category({ categories }) {
+  return (
+    <ul className={styles.categories}>
+      {Array.isArray(categories)
+        && categories.map((cat, index) => (
+          <li key={index}>
+            <Link to={`/category/${cat.slug}`} aria-label={`Go to ${cat.title} Category`}>{cat.title}</Link>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+## Content
+Props:
+content: Object.
+
+Imports:
+- StructuredTex from React DatoCMS;
+
+export default function Content({ content }) {
+  return (
+    <div className={styles.paragraph}>
+      <StructuredText data={content} />
+    </div>
+  );
+}
