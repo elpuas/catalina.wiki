@@ -110,7 +110,7 @@ export default function Category({ categories }) {
 
 ## Content
 Props:
-content: Object.
+- content: Object.
 
 Imports:
 - StructuredTex from React DatoCMS;
@@ -120,6 +120,20 @@ export default function Content({ content }) {
   return (
     <div className={styles.paragraph}>
       <StructuredText data={content} />
+    </div>
+  );
+}
+```
+## Date Meta
+Props:
+- date: String
+
+```
+export default function DateMeta({ date }) {
+  return (
+    <div className={styles.date}>
+      <ClockICO />
+      <p>{date}</p>
     </div>
   );
 }
