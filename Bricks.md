@@ -40,12 +40,12 @@ export default function Button(props) {
 
 ## Cards
 Props:
-title: String.
-articleAuthor: String.
-slug: String.
-image: Object.
-alt: String.
-categories: Array || Bool.
+- title: String.
+- articleAuthor: String.
+- slug: String.
+- image: Object.
+- alt: String.
+- categories: Array || Bool.
 
 ```
 export default function Card(props) {
