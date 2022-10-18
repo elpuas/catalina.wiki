@@ -37,3 +37,42 @@ export default function Button(props) {
   );
 }
 ```
+
+## Cards
+Props:
+title: String.
+articleAuthor: String.
+slug: String.
+image: Object.
+alt: String.
+categories: Array || Bool.
+
+```
+export default function Card(props) {
+  const {
+    title,
+    articleAuthor,
+    slug,
+    image,
+    categories,
+    alt,
+  } = props;
+
+  return (
+    <div className={styles.card}>
+      <Link to={`/blog/${slug}`} aria-label={`Go to ${title}`}>
+        <div className={styles.cardContent}>
+          <Heading className={styles.heading} level="3">
+            {title}
+          </Heading>
+          <Author author={articleAuthor} />
+        </div>
+        <div className={styles.cardImage}>
+          <Image image={image} alt={alt} />
+        </div>
+      </Link>
+      <Category categories={categories} />
+    </div>
+  );
+}
+```
