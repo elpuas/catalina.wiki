@@ -1,6 +1,8 @@
 Bricks are the barebones of our components.
 
 ## Author
+Use this component to add and author with your avatar or logo.
+
 Props: 
 - author: String.
 
@@ -15,6 +17,8 @@ export default function Author({ author }) {
 }
 ```
 ## Button
+It has 2 versions primary and secondary, the primary is a filled rounded button, and the secondary is a text with an arrow.
+
 Props:
 - slug: String.
 - name: String.
@@ -41,6 +45,8 @@ export default function Button(props) {
 ```
 
 ## Cards
+Cards are not technically a brick, but have been used in blocks and can be used as their own.
+
 Props:
 - title: String.
 - articleAuthor: String.
@@ -87,6 +93,8 @@ export default function Card(props) {
 ```
 
 ## Category
+Pass an array of categories objects, objects must have `title` and `slug`.
+
 Props:
 categories: Array || Bool
 
@@ -109,6 +117,8 @@ export default function Category({ categories }) {
 ```
 
 ## Content
+This is just a wrapper for the `StructuredText` by DatoCMS with a custom class.
+
 Props:
 - content: Object.
 
@@ -125,6 +135,8 @@ export default function Content({ content }) {
 }
 ```
 ## Date Meta
+Add any date with your icon of choice.
+
 Props:
 - date: String
 
@@ -135,6 +147,53 @@ export default function DateMeta({ date }) {
       <ClockICO />
       <p>{date}</p>
     </div>
+  );
+}
+```
+
+## Heading
+Use as a Heading with 3 levels of choice or the default (h4).
+
+Props:
+- level: String.
+- children: Element || String.
+- className: String.
+
+Imports:
+- cx from classnames.
+
+```
+export default function Heading(props) {
+  const { level, children, className } = props;
+  switch (level) {
+    case '1':
+      return <h1 className={cx(styles.heading, className)}>{children}</h1>;
+
+    case '2':
+      return <h2 className={cx(styles.heading, className)}>{children}</h2>;
+
+    case '3':
+      return <h3 className={cx(styles.heading, className)}>{children}</h3>;
+
+    default:
+      return <h4 className={cx(styles.heading, className)}>{children}</h4>;
+  }
+}
+```
+
+## Hero Container
+A Wrapper that will expand fullwidth.
+
+Props:
+- children: Element || String.
+
+Imports:
+- cx from classnames.
+
+```
+export default function HeroContainer({ children }) {
+  return (
+    <div className={cx('alignfull', styles.heroContainer)}>{children}</div>
   );
 }
 ```
